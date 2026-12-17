@@ -2,12 +2,15 @@ class Solution:
     def myPow(self, x: float, n: int) -> float:
         if n == 0:
             return 1.0
+        o=n
         if n < 0:
-            # Flip x and n first so |x| shrinks toward 0.0 instead of overflowing
-            return 1/self.myPow(x, -n)
+            n = -n
 
-        half = self.myPow(x, n // 2)
-        if n % 2 == 0:
-            return half * half
-        else:
-            return half * half * x
+        res = 1.0
+        while n > 0:
+            if n & 1:
+                res *= x
+            x *= x
+            n >>= 1
+
+        return res if o>0 else 1/res
