@@ -1,42 +1,19 @@
 class Solution:
     def suggestedProducts(self, products: list[str], searchWord: str) -> list[list[str]]:
-        class Node:
-            def __init__(self):
-                self.children = {}
-                self.end = False
-
-        root = Node()
         products.sort()
-        
-        for word in products:
-            curr = root
-            for c in word:
-                if c not in curr.children:
-                    curr.children[c] = Node()
-                curr = curr.children[c]
-            curr.end = True
-
-        def dfs(node, path, words):
-            if len(words) == 3:
-                return
-            if node.end:
-                words.append("".join(path))
-            for c, nxt in node.children.items():
-                dfs(nxt, path + [c], words)
-
         ans = []
-        curr = root
-        prefix = []
-        
-        for c in searchWord:
-            prefix.append(c)
-            if curr and c in curr.children:
-                curr = curr.children[c]
-                words = []
-                dfs(curr, prefix, words)
-                ans.append(words)
-            else:
-                curr = None
-                ans.append([])
-                
+        left, right = 0, len(products) - 1
+
+        for i, c in enumerate(searchWord):
+            # Shrink left pointer until products[left] matches prefix[0..i]
+            while left <= right and (len(products[left]) <= i or products[left][i] != c):
+                left += 1
+            
+            # Shrink right pointer until products[right] matches prefix[0..i]
+            while left <= right and (len(products[right]) <= i or products[right][i] != c):
+                right -= 1
+
+            # Take up to 3 words from the valid window
+            ans.append(products[left : min(left + 3, right + 1)])
+
         return ans
