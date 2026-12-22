@@ -17,6 +17,7 @@ class Solution:
                 curr.end=True
 
             def searchw(self,prefix):
+                
                 curr=self.root
                 words=[]
                 for c in prefix:
@@ -24,7 +25,8 @@ class Solution:
                         return words
                     curr=curr.children[c]
                 def _dfs(curr,path):
-                    
+                    if len(words)==3:
+                            return
                     if curr.end:
                         words.append("".join(path))
                         if len(words)==3:
@@ -41,7 +43,7 @@ class Solution:
 
         for i in range(1,len(searchWord)+1):
             words=tri.searchw(searchWord[:i])
-            words.sort()
+
             ans.append(words[:3])
         return ans
 
