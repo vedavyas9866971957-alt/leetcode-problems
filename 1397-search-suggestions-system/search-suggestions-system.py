@@ -1,50 +1,42 @@
 class Solution:
     def suggestedProducts(self, products: list[str], searchWord: str) -> list[list[str]]:
-        class node:
+        class Node:
             def __init__(self):
-                self.children=dict()
-                self.end=False
+                self.children = {}
+                self.end = False
 
-        class trie:
-            def __init__(self):
-                self.root=node()
-            def  insert(self,word):
-                curr=self.root
-                for c in word:
-                    if c not in curr.children:
-                        curr.children[c]=node()
-                    curr=curr.children[c]
-                curr.end=True
-
-            def searchw(self,prefix):
-                
-                curr=self.root
-                words=[]
-                for c in prefix:
-                    if c not in curr.children:
-                        return words
-                    curr=curr.children[c]
-                def _dfs(curr,path):
-                    if len(words)==3:
-                            return
-                    if curr.end:
-                        words.append("".join(path))
-                        if len(words)==3:
-                            return
-                    for c,n in curr.children.items():
-                        _dfs(n,path+[c])
-                _dfs(curr,list(prefix))
-                return words
-        tri=trie()
+        root = Node()
         products.sort()
+        
         for word in products:
-            tri.insert(word)
-        ans=[]
+            curr = root
+            for c in word:
+                if c not in curr.children:
+                    curr.children[c] = Node()
+                curr = curr.children[c]
+            curr.end = True
 
-        for i in range(1,len(searchWord)+1):
-            words=tri.searchw(searchWord[:i])
+        def dfs(node, path, words):
+            if len(words) == 3:
+                return
+            if node.end:
+                words.append("".join(path))
+            for c, nxt in node.children.items():
+                dfs(nxt, path + [c], words)
 
-            ans.append(words[:3])
+        ans = []
+        curr = root
+        prefix = []
+        
+        for c in searchWord:
+            prefix.append(c)
+            if curr and c in curr.children:
+                curr = curr.children[c]
+                words = []
+                dfs(curr, prefix, words)
+                ans.append(words)
+            else:
+                curr = None
+                ans.append([])
+                
         return ans
-
-
