@@ -24,14 +24,17 @@ class Solution:
                         return words
                     curr=curr.children[c]
                 def _dfs(curr,path):
-                    i
+                    
                     if curr.end:
                         words.append("".join(path))
+                        if len(words)==3:
+                            return
                     for c,n in curr.children.items():
                         _dfs(n,path+[c])
                 _dfs(curr,list(prefix))
                 return words
         tri=trie()
+        products.sort()
         for word in products:
             tri.insert(word)
         ans=[]
