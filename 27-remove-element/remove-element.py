@@ -8,5 +8,4 @@ class Solution:
                 l+=1
             r+=1
 
-        while(len(nums)!=0 and nums[-1]==val):
-            nums.pop()
+        return l
